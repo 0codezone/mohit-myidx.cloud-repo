@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coming Soon</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#020617);
+    overflow:hidden;
+    color:#fff;
+}
+
+/* Animated Background */
+body::before{
+    content:"";
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:#3b82f6;
+    border-radius:50%;
+    filter:blur(170px);
+    top:-220px;
+    left:-180px;
+    animation:move1 10s ease-in-out infinite alternate;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#9333ea;
+    border-radius:50%;
+    filter:blur(170px);
+    bottom:-180px;
+    right:-150px;
+    animation:move2 12s ease-in-out infinite alternate;
+}
+
+@keyframes move1{
+    from{transform:translateY(0);}
+    to{transform:translateY(80px);}
+}
+
+@keyframes move2{
+    from{transform:translateY(0);}
+    to{transform:translateY(-80px);}
+}
+
+.container{
+    width:90%;
+    max-width:800px;
+    text-align:center;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:25px;
+    padding:40px 25px;
+    z-index:2;
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+
+.logo{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+.tag{
+    display:inline-block;
+    padding:8px 18px;
+    border-radius:30px;
+    background:#2563eb;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+h1{
+    font-size:55px;
+    margin-bottom:18px;
+}
+
+p{
+    color:#d1d5db;
+    line-height:1.7;
+    margin-bottom:40px;
+}
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+}
+
+.box{
+    width:110px;
+    background:rgba(255,255,255,.08);
+    border-radius:18px;
+    padding:18px;
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.box h2{
+    font-size:36px;
+}
+
+.box span{
+    color:#cbd5e1;
+    font-size:14px;
+}
+
+form{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+input{
+    width:320px;
+    max-width:100%;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+    font-size:15px;
+}
+
+button{
+    padding:16px 25px;
+    border:none;
+    background:#3b82f6;
+    color:#fff;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:15px;
+    transition:.3s;
+}
+
+button:hover{
+    background:#2563eb;
+    transform:translateY(-3px);
+}
+
+#msg{
+    margin-top:18px;
+    color:#7CFC98;
+    font-weight:600;
+}
+
+footer{
+    margin-top:35px;
+    color:#94a3b8;
+    font-size:14px;
+}
+
+@media(max-width:600px){
+
+h1{
+    font-size:38px;
+}
+
+.box{
+    width:80px;
+}
+
+.box h2{
+    font-size:28px;
+}
+
+.container{
+    padding:40px 20px;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="logo">🚀</div>
+
+<div class="tag">Website Launching Soon</div>
+
+<h1 id="title">Coming Soon</h1>
+
+<p>
+We're building something awesome. Stay tuned for our official launch.
+Be the first to know when we go live.
+</p>
+
+<div class="countdown">
+
+<div class="box">
+<h2 id="days">00</h2>
+<span>Days</span>
+</div>
+
+<div class="box">
+<h2 id="hours">00</h2>
+<span>Hours</span>
+</div>
+
+<div class="box">
+<h2 id="minutes">00</h2>
+<span>Minutes</span>
+</div>
+
+<div class="box">
+<h2 id="seconds">00</h2>
+<span>Seconds</span>
+</div>
+
+</div>
+
+<form id="form">
+<input type="email" placeholder="Enter your email" required>
+<button>Notify Me</button>
+</form>
+
+<div id="msg"></div>
+
+<footer>
+© 2026 • Your Brand • All Rights Reserved
+</footer>
+
+</div>
+
+<script>
+
+// Launch Date (Change Anytime)
+const launchDate = new Date();
+launchDate.setDate(launchDate.getDate()+15);
+
+function updateCountdown(){
+
+const now=new Date();
+
+const diff=launchDate-now;
+
+if(diff<=0){
+document.getElementById("title").innerHTML="🎉 We're Live!";
+document.querySelector(".countdown").style.display="none";
+return;
+}
+
+const days=Math.floor(diff/(1000*60*60*24));
+const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const minutes=Math.floor((diff%(1000*60*60))/(1000*60));
+const seconds=Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("days").innerHTML=String(days).padStart(2,"0");
+document.getElementById("hours").innerHTML=String(hours).padStart(2,"0");
+document.getElementById("minutes").innerHTML=String(minutes).padStart(2,"0");
+document.getElementById("seconds").innerHTML=String(seconds).padStart(2,"0");
+
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+// Subscribe
+document.getElementById("form").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+document.getElementById("msg").innerHTML="✅ Thank you! We'll notify you when we launch.";
+
+this.reset();
+
+});
+
+// Title Animation
+
+const titles=[
+"Coming Soon",
+"Launching Soon",
+"Almost Ready",
+"Stay Tuned"
+];
+
+let i=0;
+
+setInterval(()=>{
+
+i=(i+1)%titles.length;
+
+document.getElementById("title").textContent=titles[i];
+
+},3000);
+
+</script>
+
+</body>
+</html>
