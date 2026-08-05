@@ -17,7 +17,15 @@ pipeline {
                 sh 'ls -la'
             }
         }
-
+        
+        stage('Build Docker Image') {
+            steps {
+                sh '''
+                    docker build -t mohit-myidx.cloud:latest .
+                '''
+            }
+        }
+        
         stage('Hello') {
             steps {
                 echo 'Code Download Successful'
