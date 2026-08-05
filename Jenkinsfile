@@ -52,7 +52,7 @@ pipeline {
                 docker run -d \
                 --restart unless-stopped \
                 --name mohit-myidx-cloud-container \
-                -p 127.0.0.1:8083:80 \
+                -p 0.0.0.0:8083:80 \
                 mohit-myidx-cloud:latest
                 '''
             }
