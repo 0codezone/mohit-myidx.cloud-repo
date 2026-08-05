@@ -33,7 +33,7 @@ pipeline {
         stage('Stop Old Container') {
             steps {
                 sh '''
-                docker stop mohit-myidx.cloud-container || true
+                docker stop mohit-myidx-cloud-container || true
                 '''
             }
         }
@@ -41,7 +41,7 @@ pipeline {
         stage('Remove Old Container') {
             steps {
                 sh '''
-                docker rm mohit-myidx.cloud-container || true
+                docker rm mohit-myidx-cloud-container || true
                 '''
             }
         }
