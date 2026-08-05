@@ -6,22 +6,26 @@ pipeline {
         stage('Checkout Code') {
             steps {
                 git branch: 'main',
-                credentialsId: 'github-pat',
-                url: 'https://github.com/0codezone/mohit-myidx.cloud-repo.git'
+                    credentialsId: 'github-pat',
+                    url: 'https://github.com/0codezone/mohit-myidx.cloud-repo.git'
             }
         }
 
-        stage('Show Files') {
+        stage('Verify Latest Commit') {
             steps {
-                sh 'pwd'
-                sh 'ls -la'
+                sh '''
+                pwd
+                git log --oneline -1
+                ls -la
+                '''
             }
         }
-        
+
         stage('Build Docker Image') {
             steps {
                 sh '''
-                    docker build -t mohit-myidx.cloud:latest .
+                docker build --pull --no-cache \
+                -t mohit-myidx-cloud:latest .
                 '''
             }
         }
@@ -46,16 +50,20 @@ pipeline {
             steps {
                 sh '''
                 docker run -d \
-                --name mohit-myidx.cloud-container \
-                -p 8083:80 \
-                mohit-myidx-cloud
+                --restart unless-stopped \
+                --name mohit-myidx-cloud-container \
+                -p 127.0.0.1:8083:80 \
+                mohit-myidx-cloud:latest
                 '''
             }
         }
-        
-        stage('Hello') {
+
+        stage('Verify Deployment') {
             steps {
-                echo 'Code run Successful'
+                sh '''
+                docker ps
+                docker images | grep mohit-myidx-cloud
+                '''
             }
         }
     }
