@@ -25,10 +25,37 @@ pipeline {
                 '''
             }
         }
+
+        stage('Stop Old Container') {
+            steps {
+                sh '''
+                docker stop mohit-myidx.cloud-container || true
+                '''
+            }
+        }
+
+        stage('Remove Old Container') {
+            steps {
+                sh '''
+                docker rm mohit-myidx.cloud-container || true
+                '''
+            }
+        }
+
+        stage('Run New Container') {
+            steps {
+                sh '''
+                docker run -d \
+                --name mohit-myidx.cloud-container \
+                -p 8083:80 \
+                mohit-myidx-cloud
+                '''
+            }
+        }
         
         stage('Hello') {
             steps {
-                echo 'Code Download Successful'
+                echo 'Code run Successful'
             }
         }
     }
