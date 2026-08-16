@@ -1,314 +1,1646 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coming Soon</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<!-- Google Font -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <title>DockerFirst — My First Docker Project</title>
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
+  <meta
+    name="description"
+    content="A modern responsive single-page website showcasing my first Docker project."
+  />
 
-body{
-    padding:15px;
-    min-height:90vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#0f172a,#1e293b,#020617);
-    overflow:hidden;
-    color:#fff;
-}
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
-/* Animated Background */
-body::before{
-    content:"";
-    position:absolute;
-    width:600px;
-    height:600px;
-    background:#3b82f6;
-    border-radius:50%;
-    filter:blur(170px);
-    top:-220px;
-    left:-180px;
-    animation:move1 10s ease-in-out infinite alternate;
-}
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
 
-body::after{
-    content:"";
-    position:absolute;
-    width:500px;
-    height:500px;
-    background:#9333ea;
-    border-radius:50%;
-    filter:blur(170px);
-    bottom:-180px;
-    right:-150px;
-    animation:move2 12s ease-in-out infinite alternate;
-}
+  <style>
+    :root {
+      --bg: #050b12;
+      --bg-2: #07131e;
+      --card: rgba(12, 28, 41, 0.72);
+      --card-solid: #0b1b28;
+      --border: rgba(255,255,255,0.09);
 
-@keyframes move1{
-    from{transform:translateY(0);}
-    to{transform:translateY(80px);}
-}
+      --docker: #2496ed;
+      --docker-light: #58b7ff;
+      --cyan: #00d4ff;
+      --green: #31e981;
 
-@keyframes move2{
-    from{transform:translateY(0);}
-    to{transform:translateY(-80px);}
-}
+      --text: #f4f8fc;
+      --muted: #8ea4b7;
 
-.container{
-    text-align:center;
-    background:rgba(255,255,255,.08);
-    backdrop-filter:blur(15px);
-    border:1px solid rgba(255,255,255,.15);
-    border-radius:25px;
-    padding:15px 5px;
-    z-index:2;
-    box-shadow:0 20px 60px rgba(0,0,0,.35);
-}
+      --shadow:
+        0 20px 70px rgba(0, 0, 0, .35);
 
-.logo{
-    font-size:50px;
-    margin-bottom:10px;
-}
+      --radius: 24px;
+    }
 
-.tag{
-    display:inline-block;
-    padding:8px 18px;
-    border-radius:30px;
-    background:#2563eb;
-    font-size:14px;
-    margin-bottom:25px;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-h1{
-    font-size:55px;
-    margin-bottom:18px;
-    color:#ffff00;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-p{
-    color:#d1d5db;
-    line-height:1.7;
-    margin-bottom:40px;
-}
+    body {
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(36,150,237,.13), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(0,212,255,.08), transparent 25%),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
 
-.countdown{
-    display:flex;
-    justify-content:center;
-    gap:18px;
-    flex-wrap:wrap;
-    margin-bottom:40px;
-}
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .35;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
 
-.box{
-    width:110px;
-    background:rgba(255,255,255,.08);
-    border-radius:18px;
-    padding:18px;
-    border:1px solid rgba(255,255,255,.1);
-}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-.box h2{
-    font-size:36px;
-}
+    button {
+      font: inherit;
+    }
 
-.box span{
-    color:#cbd5e1;
-    font-size:14px;
-}
+    .container {
+      width: min(1150px, 92%);
+      margin: auto;
+    }
 
-form{
-    display:flex;
-    justify-content:center;
-    gap:10px;
-    flex-wrap:wrap;
-}
+    /* =========================
+       NAVBAR
+    ========================= */
 
-input{
-    width:320px;
-    max-width:100%;
-    padding:16px;
-    border:none;
-    border-radius:12px;
-    outline:none;
-    font-size:15px;
-}
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: rgba(5, 11, 18, .68);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
 
-button{
-    padding:16px 25px;
-    border:none;
-    background:#3b82f6;
-    color:#fff;
-    border-radius:12px;
-    cursor:pointer;
-    font-size:15px;
-    transition:.3s;
-}
+    .nav-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-button:hover{
-    background:#2563eb;
-    transform:translateY(-3px);
-}
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+    }
 
-#msg{
-    margin-top:18px;
-    color:#7CFC98;
-    font-weight:600;
-}
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #2496ed, #0b6fbe);
+      box-shadow: 0 0 25px rgba(36,150,237,.35);
+    }
 
-footer{
-    margin-top:35px;
-    color:#94a3b8;
-    font-size:14px;
-}
+    .logo-icon i {
+      font-size: 19px;
+    }
 
-@media(max-width:600px){
+    .logo span {
+      color: var(--docker-light);
+    }
 
-h1{
-    font-size:38px;
-}
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      color: #a9bbca;
+      font-size: 14px;
+    }
 
-.box{
-    width:80px;
-}
+    .nav-links a {
+      transition: .25s ease;
+    }
 
-.box h2{
-    font-size:28px;
-}
+    .nav-links a:hover {
+      color: white;
+    }
 
-.container{
-    padding:40px 20px;
-}
+    .nav-btn {
+      padding: 10px 17px;
+      border-radius: 10px;
+      border: 1px solid rgba(36,150,237,.4);
+      background: rgba(36,150,237,.08);
+      color: #7fc8ff;
+      font-size: 13px;
+    }
 
-}
-</style>
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: none;
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+    }
 
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 130px 0 80px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      border-radius: 50px;
+      border: 1px solid rgba(36,150,237,.3);
+      background: rgba(36,150,237,.07);
+      color: #76c5ff;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .pulse {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--green);
+      animation: pulse 1.7s infinite;
+    }
+
+    @keyframes pulse {
+      50% {
+        transform: scale(1.7);
+        opacity: .4;
+      }
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(48px, 6vw, 78px);
+      line-height: .98;
+      letter-spacing: -4px;
+      max-width: 700px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(
+        90deg,
+        #fff,
+        #58b7ff,
+        #2496ed,
+        #00d4ff
+      );
+      -webkit-background-clip: text;
+      color: transparent;
+      background-size: 250%;
+      animation: gradientMove 5s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0%,100% { background-position: 0%; }
+      50% { background-position: 100%; }
+    }
+
+    .hero-description {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 16px;
+      max-width: 590px;
+      margin: 25px 0 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 0;
+      padding: 14px 21px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+      transition: .25s ease;
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, #2496ed, #1478c5);
+      box-shadow: 0 10px 30px rgba(36,150,237,.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(36,150,237,.32);
+    }
+
+    .btn-secondary {
+      color: #c3d3df;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.035);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,.07);
+      transform: translateY(-3px);
+    }
+
+    /* =========================
+       DOCKER VISUAL
+    ========================= */
+
+    .visual {
+      position: relative;
+      min-height: 450px;
+      display: grid;
+      place-items: center;
+    }
+
+    .glow {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      background: #2496ed;
+      filter: blur(120px);
+      opacity: .16;
+    }
+
+    .docker-box {
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      position: relative;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(36,150,237,.28);
+      background:
+        radial-gradient(circle, rgba(36,150,237,.12), transparent 62%),
+        rgba(7, 20, 30, .55);
+      box-shadow:
+        0 0 80px rgba(36,150,237,.12),
+        inset 0 0 50px rgba(36,150,237,.04);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .docker-icon {
+      color: #2496ed;
+      font-size: 100px;
+      filter: drop-shadow(0 0 25px rgba(36,150,237,.5));
+    }
+
+    .orbit {
+      position: absolute;
+      width: 430px;
+      height: 180px;
+      border: 1px dashed rgba(36,150,237,.22);
+      border-radius: 50%;
+      transform: rotate(-25deg);
+      animation: orbit 10s linear infinite;
+    }
+
+    @keyframes orbit {
+      to {
+        transform: rotate(335deg);
+      }
+    }
+
+    .floating-card {
+      position: absolute;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      background: rgba(9, 24, 36, .8);
+      backdrop-filter: blur(15px);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      font-size: 12px;
+      color: #b7c9d6;
+      animation: cardFloat 4s ease-in-out infinite;
+    }
+
+    .floating-card i {
+      color: #2496ed;
+      margin-right: 6px;
+    }
+
+    .card-one {
+      top: 30px;
+      right: 15px;
+    }
+
+    .card-two {
+      bottom: 55px;
+      left: 0;
+      animation-delay: 1s;
+    }
+
+    .card-three {
+      bottom: 20px;
+      right: 35px;
+      animation-delay: 2s;
+    }
+
+    @keyframes cardFloat {
+      50% { transform: translateY(-8px); }
+    }
+
+    /* =========================
+       SECTION
+    ========================= */
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-label {
+      color: var(--docker-light);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 13px;
+    }
+
+    .section-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 4vw, 50px);
+      letter-spacing: -2px;
+      margin-bottom: 16px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      max-width: 650px;
+      line-height: 1.8;
+    }
+
+    /* =========================
+       STATS
+    ========================= */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 15px;
+      margin-top: 45px;
+    }
+
+    .stat {
+      padding: 25px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(15px);
+    }
+
+    .stat-number {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 30px;
+      color: white;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      color: #7f96a8;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    /* =========================
+       TERMINAL
+    ========================= */
+
+    .terminal-section {
+      background:
+        linear-gradient(
+          180deg,
+          transparent,
+          rgba(36,150,237,.025),
+          transparent
+        );
+    }
+
+    .terminal {
+      margin-top: 45px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #061018;
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 30px 90px rgba(0,0,0,.35);
+    }
+
+    .terminal-head {
+      height: 46px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #0b1822;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .red { background:#ff5f57; }
+    .yellow { background:#ffbd2e; }
+    .green { background:#28c840; }
+
+    .terminal-title {
+      margin-left: 10px;
+      color: #6e8495;
+      font-size: 12px;
+    }
+
+    .terminal-body {
+      padding: 28px;
+      min-height: 290px;
+      font-family: "Courier New", monospace;
+      font-size: 14px;
+      line-height: 2;
+      color: #a9bac6;
+    }
+
+    .prompt {
+      color: #31e981;
+    }
+
+    .command {
+      color: #f4f8fc;
+    }
+
+    .blue {
+      color: #58b7ff;
+    }
+
+    .success {
+      color: #31e981;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 16px;
+      background: #58b7ff;
+      vertical-align: middle;
+      animation: blink .8s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* =========================
+       PROJECT
+    ========================= */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 20px;
+      margin-top: 45px;
+    }
+
+    .project-card {
+      padding: 30px;
+      border: 1px solid var(--border);
+      background: linear-gradient(
+        145deg,
+        rgba(14,33,48,.8),
+        rgba(7,18,27,.8)
+      );
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -80px;
+      top: -80px;
+      background: #2496ed;
+      filter: blur(80px);
+      opacity: .08;
+    }
+
+    .project-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      color: #58b7ff;
+      background: rgba(36,150,237,.1);
+      border: 1px solid rgba(36,150,237,.18);
+      font-size: 22px;
+      margin-bottom: 22px;
+    }
+
+    .project-card h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      color: #90cfff;
+      background: rgba(36,150,237,.08);
+      border: 1px solid rgba(36,150,237,.14);
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .mini-item {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      color: #b4c5d1;
+      font-size: 13px;
+    }
+
+    .mini-item i {
+      color: var(--green);
+    }
+
+    /* =========================
+       WORKFLOW
+    ========================= */
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 15px;
+      margin-top: 45px;
+    }
+
+    .step {
+      padding: 24px;
+      background: rgba(255,255,255,.025);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      position: relative;
+    }
+
+    .step-number {
+      font-family: "Space Grotesk", sans-serif;
+      color: #2496ed;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .step h3 {
+      font-size: 16px;
+      margin-bottom: 9px;
+    }
+
+    .step p {
+      color: #71899a;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    /* =========================
+       CTA
+    ========================= */
+
+    .cta {
+      text-align: center;
+      padding: 75px 30px;
+      border: 1px solid rgba(36,150,237,.18);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(36,150,237,.14), transparent 50%),
+        rgba(10,25,37,.6);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cta h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(35px,5vw,55px);
+      letter-spacing: -2px;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: auto auto 25px;
+      line-height: 1.7;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      padding: 35px 0;
+      border-top: 1px solid rgba(255,255,255,.05);
+      color: #617889;
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 15px;
+    }
+
+    .socials a {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: #7890a2;
+      transition: .2s;
+    }
+
+    .socials a:hover {
+      color: #58b7ff;
+      border-color: rgba(36,150,237,.35);
+      transform: translateY(-2px);
+    }
+
+    /* =========================
+       SCROLL REVEAL
+    ========================= */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: .8s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 120px;
+      }
+
+      .visual {
+        min-height: 390px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .workflow {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .hero-grid {
+        gap: 20px;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .badge {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .nav-links,
+      .nav-btn {
+        display: none;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links.mobile-open {
+        display: flex;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        flex-direction: column;
+        background: rgba(5,11,18,.96);
+        border-bottom: 1px solid var(--border);
+      }
+
+      h1 {
+        font-size: 48px;
+        letter-spacing: -3px;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .stats,
+      .workflow {
+        grid-template-columns: 1fr;
+      }
+
+      .docker-box {
+        width: 280px;
+        height: 280px;
+      }
+
+      .docker-icon {
+        font-size: 75px;
+      }
+
+      .orbit {
+        width: 330px;
+      }
+
+      .floating-card {
+        font-size: 10px;
+      }
+
+      .card-one {
+        right: 0;
+      }
+
+      .card-two {
+        left: 0;
+      }
+
+      .terminal-body {
+        padding: 20px 15px;
+        font-size: 11px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="container">
+  <!-- =========================
+       NAVBAR
+  ========================== -->
 
-<div class="logo">🚀</div>
+  <nav>
+    <div class="container nav-inner">
 
-<div class="tag">Website Launching Soon</div>
+      <a href="#home" class="logo">
+        <div class="logo-icon">
+          <i class="fa-brands fa-docker"></i>
+        </div>
+        Docker<span>First</span>
+      </a>
 
-<h1 id="title">Coming Soon</h1>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#terminal">Terminal</a></li>
+        <li><a href="#project">Project</a></li>
+        <li><a href="#workflow">Workflow</a></li>
+      </ul>
 
-<p>
-We're building something awesome. Stay tuned for our official launch.
-Be the first to know when we go live.
-</p>
+      <a class="nav-btn" href="#project">
+        View Project
+      </a>
 
-<div class="countdown">
+      <button class="menu-btn" id="menuBtn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
 
-<div class="box">
-<h2 id="days">00</h2>
-<span>Days</span>
-</div>
+    </div>
+  </nav>
 
-<div class="box">
-<h2 id="hours">00</h2>
-<span>Hours</span>
-</div>
 
-<div class="box">
-<h2 id="minutes">00</h2>
-<span>Minutes</span>
-</div>
+  <!-- =========================
+       HERO
+  ========================== -->
 
-<div class="box">
-<h2 id="seconds">00</h2>
-<span>Seconds</span>
-</div>
+  <main id="home">
 
-</div>
+    <section class="hero">
+      <div class="container hero-grid">
 
-<form id="form">
-<input type="email" placeholder="Enter your email" required>
-<button>Notify Me</button>
-</form>
+        <div class="hero-content reveal">
 
-<div id="msg"></div>
+          <div class="badge">
+            <span class="pulse"></span>
+            MY FIRST DOCKER PROJECT
+          </div>
 
-<footer>
-© 2026 • Your Brand • All Rights Reserved
-</footer>
+          <h1>
+            Build it.
+            <br>
+            <span class="gradient-text">Containerize it.</span>
+            <br>
+            Ship it.
+          </h1>
 
-</div>
+          <p class="hero-description">
+            A small step into the world of Docker and DevOps.
+            This project turns a simple application into a portable,
+            reproducible and deployment-ready container.
+          </p>
 
-<script>
+          <div class="hero-buttons">
 
-// Launch Date (Change Anytime)
-const launchDate = new Date();
-launchDate.setDate(launchDate.getDate()+15);
+            <a href="#project" class="btn btn-primary">
+              <i class="fa-brands fa-docker"></i>
+              Explore Project
+            </a>
 
-function updateCountdown(){
+            <a href="#terminal" class="btn btn-secondary">
+              <i class="fa-solid fa-terminal"></i>
+              See Commands
+            </a>
 
-const now=new Date();
+          </div>
 
-const diff=launchDate-now;
+        </div>
 
-if(diff<=0){
-document.getElementById("title").innerHTML="🎉 We're Live!";
-document.querySelector(".countdown").style.display="none";
-return;
-}
 
-const days=Math.floor(diff/(1000*60*60*24));
-const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
-const minutes=Math.floor((diff%(1000*60*60))/(1000*60));
-const seconds=Math.floor((diff%(1000*60))/1000);
+        <!-- Docker Animation -->
 
-document.getElementById("days").innerHTML=String(days).padStart(2,"0");
-document.getElementById("hours").innerHTML=String(hours).padStart(2,"0");
-document.getElementById("minutes").innerHTML=String(minutes).padStart(2,"0");
-document.getElementById("seconds").innerHTML=String(seconds).padStart(2,"0");
+        <div class="visual reveal">
 
-}
+          <div class="glow"></div>
 
-setInterval(updateCountdown,1000);
-updateCountdown();
+          <div class="orbit"></div>
 
-// Subscribe
-document.getElementById("form").addEventListener("submit",function(e){
+          <div class="docker-box">
+            <i class="fa-brands fa-docker docker-icon"></i>
+          </div>
 
-e.preventDefault();
+          <div class="floating-card card-one">
+            <i class="fa-solid fa-cube"></i>
+            Container Ready
+          </div>
 
-document.getElementById("msg").innerHTML="✅ Thank you! We'll notify you when we launch.";
+          <div class="floating-card card-two">
+            <i class="fa-solid fa-server"></i>
+            Portable Environment
+          </div>
 
-this.reset();
+          <div class="floating-card card-three">
+            <i class="fa-solid fa-bolt"></i>
+            Fast Deployment
+          </div>
 
-});
+        </div>
 
-// Title Animation
+      </div>
+    </section>
 
-const titles=[
-"Coming Soon",
-"Launching Soon",
-"Almost Ready",
-"Stay Tuned"
-];
 
-let i=0;
+    <!-- =========================
+         ABOUT
+    ========================== -->
 
-setInterval(()=>{
+    <section id="about">
+      <div class="container reveal">
 
-i=(i+1)%titles.length;
+        <div class="section-label">
+          / 01 — WHY DOCKER
+        </div>
 
-document.getElementById("title").textContent=titles[i];
+        <h2 class="section-title">
+          One app. One container.
+          <br>
+          <span class="gradient-text">Works everywhere.</span>
+        </h2>
 
-},3000);
+        <p class="section-description">
+          Docker makes it possible to package an application together
+          with its dependencies and configuration into a lightweight
+          container. The goal of this first project is simple:
+          understand the complete journey from code to container.
+        </p>
 
-</script>
+
+        <div class="stats">
+
+          <div class="stat">
+            <div class="stat-number">01</div>
+            <div class="stat-label">First Docker Project</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Containerized</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Portable Environments</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Ready to Deploy</div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================
+         TERMINAL
+    ========================== -->
+
+    <section id="terminal" class="terminal-section">
+
+      <div class="container reveal">
+
+        <div class="section-label">
+          / 02 — TERMINAL
+        </div>
+
+        <h2 class="section-title">
+          From source code
+          <br>
+          to <span class="gradient-text">container.</span>
+        </h2>
+
+        <p class="section-description">
+          The basic Docker workflow is surprisingly simple:
+          create an image, run a container and expose your application.
+        </p>
+
+
+        <div class="terminal">
+
+          <div class="terminal-head">
+
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+
+            <span class="terminal-title">
+              docker-first — terminal
+            </span>
+
+          </div>
+
+          <div class="terminal-body" id="terminalBody">
+
+            <div>
+              <span class="prompt">user@dev</span>:
+              <span class="blue">~/docker-first</span>$
+
+              <span class="command">
+                docker build -t docker-first .
+              </span>
+            </div>
+
+            <div>
+              [+] Building Docker image...
+            </div>
+
+            <div class="success">
+              ✓ Successfully built docker-first
+            </div>
+
+            <br>
+
+            <div>
+              <span class="prompt">user@dev</span>:
+              <span class="blue">~/docker-first</span>$
+
+              <span class="command">
+                docker run -p 8080:80 docker-first
+              </span>
+            </div>
+
+            <div>
+              Starting container...
+            </div>
+
+            <div class="success">
+              ✓ Container is running
+            </div>
+
+            <div>
+              Application:
+              <span class="blue">
+                http://localhost:8080
+              </span>
+            </div>
+
+            <br>
+
+            <div>
+              <span class="prompt">user@dev</span>:
+              <span class="blue">~/docker-first</span>$
+
+              <span class="cursor"></span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         PROJECT
+    ========================== -->
+
+    <section id="project">
+
+      <div class="container reveal">
+
+        <div class="section-label">
+          / 03 — PROJECT
+        </div>
+
+        <h2 class="section-title">
+          The first containerized
+          <br>
+          <span class="gradient-text">application.</span>
+        </h2>
+
+        <p class="section-description">
+          This project is designed as a simple starting point for
+          learning Docker fundamentals and understanding how an
+          application moves from local development to a container.
+        </p>
+
+
+        <div class="project-grid">
+
+          <div class="project-card">
+
+            <div class="project-icon">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+
+            <h3>
+              Dockerized Web Application
+            </h3>
+
+            <p>
+              A lightweight web application packaged inside a Docker
+              container. The same image can be used across different
+              environments without manually configuring everything again.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Docker</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Linux</span>
+            </div>
+
+          </div>
+
+
+          <div class="project-card">
+
+            <div class="project-icon">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <h3>
+              What I Learned
+            </h3>
+
+            <div class="mini-list">
+
+              <div class="mini-item">
+                <i class="fa-solid fa-check"></i>
+                Docker Images
+              </div>
+
+              <div class="mini-item">
+                <i class="fa-solid fa-check"></i>
+                Docker Containers
+              </div>
+
+              <div class="mini-item">
+                <i class="fa-solid fa-check"></i>
+                Port Mapping
+              </div>
+
+              <div class="mini-item">
+                <i class="fa-solid fa-check"></i>
+                Dockerfile Basics
+              </div>
+
+              <div class="mini-item">
+                <i class="fa-solid fa-check"></i>
+                Containerized Deployment
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         WORKFLOW
+    ========================== -->
+
+    <section id="workflow">
+
+      <div class="container reveal">
+
+        <div class="section-label">
+          / 04 — WORKFLOW
+        </div>
+
+        <h2 class="section-title">
+          Simple workflow.
+          <br>
+          <span class="gradient-text">Powerful idea.</span>
+        </h2>
+
+        <div class="workflow">
+
+          <div class="step">
+
+            <div class="step-number">
+              STEP 01
+            </div>
+
+            <h3>
+              Write Code
+            </h3>
+
+            <p>
+              Build your application normally on your local machine.
+            </p>
+
+          </div>
+
+
+          <div class="step">
+
+            <div class="step-number">
+              STEP 02
+            </div>
+
+            <h3>
+              Create Image
+            </h3>
+
+            <p>
+              Use a Dockerfile to define how the application should run.
+            </p>
+
+          </div>
+
+
+          <div class="step">
+
+            <div class="step-number">
+              STEP 03
+            </div>
+
+            <h3>
+              Run Container
+            </h3>
+
+            <p>
+              Start the image as an isolated and reproducible container.
+            </p>
+
+          </div>
+
+
+          <div class="step">
+
+            <div class="step-number">
+              STEP 04
+            </div>
+
+            <h3>
+              Deploy
+            </h3>
+
+            <p>
+              Move the same container to another environment or server.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         CTA
+    ========================== -->
+
+    <section>
+
+      <div class="container reveal">
+
+        <div class="cta">
+
+          <div class="section-label">
+            / NEXT STEP
+          </div>
+
+          <h2>
+            This is just the
+            <span class="gradient-text">beginning.</span>
+          </h2>
+
+          <p>
+            First Docker project completed. Next stop:
+            Docker Compose, Docker Hub, CI/CD and cloud deployment.
+          </p>
+
+          <a href="#home" class="btn btn-primary">
+            <i class="fa-solid fa-arrow-up"></i>
+            Back to Top
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+
+  <footer>
+
+    <div class="container footer-inner">
+
+      <div>
+        © <span id="year"></span>
+        DockerFirst · Built while learning Docker.
+      </div>
+
+      <div class="socials">
+
+        <a href="#" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+
+        <a href="#" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+
+        <a href="#" aria-label="Docker">
+          <i class="fa-brands fa-docker"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <script>
+    /* =========================
+       YEAR
+    ========================== */
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+
+    /* =========================
+       MOBILE MENU
+    ========================== */
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("mobile-open");
+
+      const icon = menuBtn.querySelector("i");
+
+      if (navLinks.classList.contains("mobile-open")) {
+        icon.className = "fa-solid fa-xmark";
+      } else {
+        icon.className = "fa-solid fa-bars";
+      }
+    });
+
+
+    /* Close mobile menu after clicking */
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("mobile-open");
+
+        menuBtn.querySelector("i").className =
+          "fa-solid fa-bars";
+      });
+    });
+
+
+    /* =========================
+       SCROLL REVEAL
+    ========================== */
+
+    const observer = new IntersectionObserver(
+      entries => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+
+        });
+
+      },
+      {
+        threshold: .12
+      }
+    );
+
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
+
+
+    /* =========================
+       TERMINAL TYPING EFFECT
+    ========================== */
+
+    const terminalCommands = [
+      "docker build -t docker-first .",
+      "docker run -p 8080:80 docker-first",
+      "docker ps",
+      "docker images"
+    ];
+
+    let commandIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    const terminalCommandElement =
+      document.querySelector(".terminal-body .command");
+
+    function typeCommand() {
+
+      if (!terminalCommandElement) return;
+
+      const current =
+        terminalCommands[commandIndex];
+
+      if (!deleting) {
+
+        terminalCommandElement.textContent =
+          current.substring(0, charIndex + 1);
+
+        charIndex++;
+
+        if (charIndex === current.length) {
+
+          deleting = true;
+
+          setTimeout(typeCommand, 1800);
+          return;
+        }
+
+      } else {
+
+        terminalCommandElement.textContent =
+          current.substring(0, charIndex - 1);
+
+        charIndex--;
+
+        if (charIndex === 0) {
+
+          deleting = false;
+
+          commandIndex =
+            (commandIndex + 1) %
+            terminalCommands.length;
+        }
+
+      }
+
+      setTimeout(
+        typeCommand,
+        deleting ? 35 : 65
+      );
+    }
+
+    setTimeout(typeCommand, 1200);
+
+
+    /* =========================
+       MOUSE PARALLAX
+    ========================== */
+
+    const dockerBox =
+      document.querySelector(".docker-box");
+
+    document.addEventListener("mousemove", event => {
+
+      if (window.innerWidth < 900) return;
+
+      const x =
+        (window.innerWidth / 2 - event.clientX) / 35;
+
+      const y =
+        (window.innerHeight / 2 - event.clientY) / 35;
+
+      dockerBox.style.transform =
+        `translate(${x}px, ${y}px)`;
+
+    });
+
+
+    /* =========================
+       BUTTON RIPPLE
+    ========================== */
+
+    document.querySelectorAll(".btn").forEach(button => {
+
+      button.addEventListener("click", function(e) {
+
+        const ripple =
+          document.createElement("span");
+
+        ripple.style.position = "absolute";
+        ripple.style.width = "10px";
+        ripple.style.height = "10px";
+        ripple.style.background = "rgba(255,255,255,.35)";
+        ripple.style.borderRadius = "50%";
+        ripple.style.pointerEvents = "none";
+
+        const rect =
+          this.getBoundingClientRect();
+
+        ripple.style.left =
+          `${e.clientX - rect.left}px`;
+
+        ripple.style.top =
+          `${e.clientY - rect.top}px`;
+
+        ripple.animate(
+          [
+            {
+              transform: "translate(-50%,-50%) scale(1)",
+              opacity: 1
+            },
+            {
+              transform: "translate(-50%,-50%) scale(25)",
+              opacity: 0
+            }
+          ],
+          {
+            duration: 500,
+            easing: "ease-out"
+          }
+        );
+
+        this.style.position = "relative";
+        this.style.overflow = "hidden";
+
+        this.appendChild(ripple);
+
+        setTimeout(() => ripple.remove(), 500);
+      });
+
+    });
+  </script>
 
 </body>
 </html>
